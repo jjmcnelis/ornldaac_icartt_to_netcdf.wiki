@@ -25,7 +25,7 @@ At first glance, the repo is fairly well-organized:
 
 The majority of the workflow is contained within the main script (`__main__.py`). Data/metadata from each step of the workflow are written to CSV/JSON files so that they can be modified in place and their changes incorporated in the next set of outputs generated for the corresponding set of input files.
 
-1. The [`main`](https://github.com/jjmcnelis/ornldaac_icartt_to_netcdf/blob/master/ornldaac_icartt_to_netcdf/__main__.py#L776) function 
+#### the [`main`](https://github.com/jjmcnelis/ornldaac_icartt_to_netcdf/blob/master/ornldaac_icartt_to_netcdf/__main__.py#L776) function 
   * accepts one argument: a dictionary of input data (that are deserialized from a YAML config passed to the script/module at runtime)
   * calls two routines: 1) , 2) to write output netCDF files
     - routine 1, a function [`write_resource_files`](https://github.com/jjmcnelis/ornldaac_icartt_to_netcdf/blob/master/ornldaac_icartt_to_netcdf/__main__.py#L149), crawls the configured directory for ICARTT files, parses their headers, and writes reference metadata to JSON files in the [???](#) directory (and which are later written to output netCDFs as global attributes)
